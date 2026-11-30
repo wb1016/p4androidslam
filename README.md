@@ -5,28 +5,6 @@ data: a 240 fps Android camera, a 1.6 kHz ESP32-P4 inertial sensor, and a
 workstation pipeline that produces ground-truth trajectories, quality reports,
 and dataset shards.
 
-## What it does
-
-The IMU (inertial measurement unit) is a six-axis gyroscope and
-accelerometer. ODR is its output data rate. The P4 is the ESP32-P4
-recorder board that samples its IMU at 1.6 kHz, writes binary logs to an SD
-card, and runs VQF (a quaternion complementary filter) on the device. The
-phone records video and its own lower-rate IMU.
-
-VIO (visual-inertial odometry) turns the video and the P4 inertial stream
-into a camera trajectory. GT (ground truth) is the P4 IMU pose: the P4 is
-the reference motion sensor. The phone IMU is only a clock bridge; fitting its
-gyro against the P4 gyro recovers the offset and drift between the two clocks.
-The pipeline never substitutes the phone IMU for the P4 stream.
-
-The recorders coordinate through a two-tone acoustic link. The phone emits
-Morse letters through its speaker; the P4 hears them through its microphone and
-echoes the same letter. Both sides then start on a 500 ms boundary, using UTC
-when the P4 has a valid SNTP time and each device's own clock otherwise. NTP
-(network time protocol) is an optional UTC seed on the P4 through the ESP32-C6
-radio over SDIO (secure digital input/output); the precise alignment comes
-from the acoustic exchange and the gyro fit.
-
 ## Status
 
 | Part | State |
