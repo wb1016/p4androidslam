@@ -1,0 +1,60 @@
+menu "P4 IMU recorder"
+
+    menu "Wi-Fi / SNTP (optional ESP32-C6 profile)"
+
+        config RECORDER_WIFI_ENABLED
+            bool "Bring up Wi-Fi for a boot-time SNTP exchange"
+            default n
+            help
+                Enable the ESP32-C6 link and one SNTP exchange before the board
+                starts listening for a session. With this disabled the recorder
+                uses the monotonic clock and the composer aligns the session in
+                post-processing.
+
+        config RECORDER_WIFI_SSID
+            string "Wi-Fi SSID"
+            default ""
+            help
+                Empty disables the radio attempt even when the feature is
+                compiled in.
+
+        config RECORDER_WIFI_PASSWORD
+            string "Wi-Fi password"
+            default ""
+            help
+                WPA2/WPA3 pre-shared key; empty allows an open access point.
+
+        config RECORDER_WIFI_MAX_RETRY
+            int "Association retries"
+            default 5
+            range 1 20
+
+        config RECORDER_WIFI_CONNECT_TIMEOUT_MS
+            int "Association and DHCP timeout (ms)"
+            default 8000
+            range 1000 60000
+
+        config RECORDER_SNTP_SERVER
+            string "Primary SNTP server"
+            default "pool.ntp.org"
+
+        config RECORDER_SNTP_FALLBACK_SERVER
+            string "Fallback SNTP server"
+            default "time.google.com"
+
+        config RECORDER_SNTP_ATTEMPTS
+            int "Requests per server"
+            default 3
+            range 1 10
+            help
+                Every request is a fresh exchange; the lowest-RTT valid reply is
+                used.
+
+        config RECORDER_SNTP_TIMEOUT_MS
+            int "Per-request timeout (ms)"
+            default 1000
+            range 100 10000
+
+    endmenu
+
+endmenu

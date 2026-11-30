@@ -1,0 +1,47 @@
+# Build and tool artifacts
+build/
+build-*/
+cmake-build-*/
+deps/
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.bin.tmp
+
+# Local configuration and generated data
+local.properties
+sdkconfig
+sdkconfig.old
+managed_components/
+.gradle/
+.kotlin/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+uv.lock
+
+# Session data and recordings
+sessions/
+recordings/
+data/
+*.mp4
+*.m4a
+*.wav
+*.npz
+*.h5
+*.hdf5
+
+# Editor and OS clutter
+.idea/
+.vscode/
+*.swp
+.DS_Store

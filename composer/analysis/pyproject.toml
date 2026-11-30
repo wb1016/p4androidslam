@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "p4slam-analysis"
+version = "0.1.0"
+description = "Session ingest, clock/spatial alignment, resampling, benchmark, export, and QA for p4androidslam"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-or-later" }
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+h5 = ["h5py>=3.10"]
+dev = ["pytest>=8", "h5py>=3.10"]
+
+[project.scripts]
+p4slam-pipeline = "p4slam_analysis.cli.pipeline_cli:main"
+p4slam-pair = "p4slam_analysis.cli.pair:main"
+p4slam-merge = "p4slam_analysis.cli.merge_cli:main"
+p4slam-synthetic = "p4slam_analysis.cli.synthetic_session:main"
+p4slam-static-init-sim = "p4slam_analysis.cli.static_init_sim:main"
+p4slam-video-integrity = "p4slam_analysis.cli.video_integrity:main"
+p4slam-xval = "p4slam_analysis.cli.xval:main"
+p4slam-tbc0-measure = "p4slam_analysis.cli.tbc0_measure:main"
+p4slam-tbc0-iterate = "p4slam_analysis.cli.tbc0_iterate:main"
+p4slam-compare-calib = "p4slam_analysis.cli.compare_calib:main"
+p4slam-gt-diag = "p4slam_analysis.cli.gt_diag:main"
+
+[tool.setuptools.packages.find]
+include = ["p4slam_analysis*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

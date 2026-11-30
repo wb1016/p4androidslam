@@ -1,0 +1,84 @@
+%YAML:1.0
+---
+# R-VIO2 settings for p4-vio.
+#
+# Keys are flat dotted names: cv::FileStorage looks up "Camera.fx" literally,
+# so nested YAML mappings are not equivalent.
+#
+# The intrinsics below are placeholders. Calibrate the phone camera in the
+# recording mode with p4-calib and replace them. The extrinsic is identity and
+# zero translation: measure the camera-to-IMU mount and write it with
+# `p4slam-tbc0-measure`, or leave the calib freeze
+# off and let the estimator refine an approximate seed.
+
+INI.EnableAlignment: 1           # align the initial world frame to gravity
+INI.UseGroundTruthCalib: 1       # 1: use Camera.T_BC0_GT / nTimeOffset_GT
+INI.FreezeCalib: 1               # 1: absolute prior holds q_ci/t_ci/td at seed
+INI.CalibPriorSigmaRot: 1.0e-3   # rad, absolute seed prior
+INI.CalibPriorSigmaTrans: 1.0e-3 # m, absolute seed prior
+INI.CalibPriorSigmaTime: 1.0e-6  # s, absolute seed prior
+INI.nAngleThrd: 2.0              # deg, per-interval static screen
+INI.nLengthThrd: 0.05            # m, per-interval static screen
+INI.nStaticInitTime: 0.5         # s of stationary IMU before initialization
+
+IMU.nG: 9.81
+IMU.dps: 1600                    # IMU sample rate used by the filter
+IMU.sigma_g: 6.63e-5             # rad/s/sqrt(Hz), gyro noise density
+IMU.sigma_a: 6.86e-4             # m/s^2/sqrt(Hz), accel noise density
+IMU.sigma_wg: 1.0e-5             # rad/s^2/sqrt(Hz), gyro bias walk
+IMU.sigma_wa: 1.0e-4             # m/s^3/sqrt(Hz), accel bias walk
+IMU.nSmallAngle: 1.0e-2          # rad/s, small-angle propagation branch
+
+Updater.nMaxPoseStepDeg: 5.0     # maximum rotation change per visual update
+
+Camera.width: 1280
+Camera.height: 720
+Camera.fps: 240.0
+Camera.fx: 900.0                 # placeholder
+Camera.fy: 900.0                 # placeholder
+Camera.cx: 640.0                 # placeholder
+Camera.cy: 360.0                 # placeholder
+Camera.k1: 0.0                   # placeholder
+Camera.k2: 0.0                   # placeholder
+Camera.k3: 0.0                   # placeholder
+Camera.p1: 0.0                   # placeholder
+Camera.p2: 0.0                   # placeholder
+Camera.Fisheye: 0
+Camera.RGB: 0                    # the front-end feeds grayscale frames
+Camera.sigma_px: 1.0
+Camera.sigma_py: 1.0
+Camera.nTimeOffset: 0.0          # s
+Camera.nTimeOffset_GT: 0.0       # s
+
+# Camera.T_BC0 maps camera coordinates to IMU coordinates:
+#   [R_ic | t_ic], row-major 4x4.
+# Identity rotation and zero translation are a bootstrap seed only.
+Camera.T_BC0: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: f
+   data: [ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 ]
+Camera.T_BC0_GT: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: f
+   data: [ 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 ]
+
+Tracker.nFeatures: 200
+Tracker.nQualLvl: 0.01
+Tracker.nBlockSizeX: 24
+Tracker.nBlockSizeY: 24
+Tracker.nMinDist: 30
+Tracker.nMinTrackingLength: 5
+Tracker.nMaxTrackingLength: 10
+Tracker.nMaxSlamPoints: 25
+Tracker.nGoodParallax: 30.0
+Tracker.EnableFilter: 1
+Tracker.EnableEqualizer: 1
+Tracker.UseSampson: 1
+Tracker.nRansacIter: 100
+Tracker.nSampsonErrThrd: 1.0
+Tracker.nAlgebraicErrThrd: 30.0
+
+Displayer.ShowTrack: 0
+Displayer.ShowNewer: 0

@@ -1,0 +1,27 @@
+# Default profile: SD-only recorder, no C6 radio and no SNTP.
+CONFIG_IDF_TARGET="esp32p4"
+
+# Board silicon: ESP32-P4 v3.2. Support for pre-v3.0 silicon is disabled;
+# the v1.x and v3.x families are not register-compatible.
+CONFIG_ESP32P4_SELECTS_REV_LESS_V3=n
+CONFIG_ESP32P4_REV_MIN_100=n
+CONFIG_ESPTOOLPY_FLASHSIZE_32MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_40M=y
+
+# SD logging.
+CONFIG_FATFS_LFN_HEAP=y
+CONFIG_FATFS_API_ENCODING_UTF_8=y
+CONFIG_FATFS_FS_NORTC=y
+CONFIG_FATFS_USE_LABEL=y
+
+# Timing and application resources.
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+CONFIG_COMPILER_CXX_RTTI=y
+
+# Default profile deliberately keeps the C6/SNTP path off and leaves SDMMC
+# slot 1 available for the card-first mount order. Enable the sntp profile by
+# adding sdkconfig.sntp.defaults.
+CONFIG_RECORDER_WIFI_ENABLED=n
+CONFIG_ESP_HOSTED_AUTO_CALL_INIT_BEFORE_APP_MAIN=n

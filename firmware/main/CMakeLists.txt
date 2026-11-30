@@ -1,0 +1,39 @@
+idf_component_register(
+    SRCS
+        "main.cpp"
+        "imu/imu_bus.cpp"
+        "imu/spi_reg.cpp"
+        "imu/imu_clock.cpp"
+        "imu/imu_detect.cpp"
+        "imu/imu_calibration.cpp"
+        "imu/drivers/icm45686_driver.cpp"
+        "imu/drivers/lsm6dsv_driver.cpp"
+        "audio/audio_sync.cpp"
+        "audio/morse_decoder.cpp"
+        "storage/session_logger.cpp"
+        "sync/time_sync.cpp"
+        "sync/sntp_packet.cpp"
+        "sync/sntp_sync.cpp"
+    INCLUDE_DIRS "."
+    REQUIRES
+        driver
+        esp_driver_spi
+        esp_driver_i2c
+        esp_driver_i2s
+        esp_driver_ledc
+        esp_driver_sdmmc
+        esp_system
+        esp_rom
+        fatfs
+        esp_timer
+        nvs_flash
+        console
+        esp_wifi
+        esp_event
+        esp_netif
+        esp_hosted
+        lwip
+        vqf_adapter
+)
+
+target_compile_features(${COMPONENT_LIB} PUBLIC cxx_std_17)
